@@ -638,8 +638,7 @@ the separate rights questions around reconstructed game code. Read the
 <details>
 <summary><strong>What is the licensing status?</strong></summary>
 
-GoldenPad is source-available, but this repository currently has no top-level
-outbound license grant. MGB64-authored port code and third-party libraries keep
+GoldenPad's own code is released under the [GNU GPL v3](LICENSE). MGB64-authored port code and third-party libraries keep
 their respective licenses; reconstructed original-game code remains subject to
 the rights boundary described in [Source licenses](docs/SOURCE_LICENSES.md) and
 [Legal](docs/LEGAL.md). Do not infer commercial or redistribution rights from

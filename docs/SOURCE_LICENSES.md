@@ -20,7 +20,7 @@ pinned MGB64 commit. It does not inventory the primary AOT binary.
 | --- | ---: | --- |
 | Original-game decompilation | 161 | GoldenEye-derived code; no MGB64 MIT grant or claim of ownership |
 | MGB64 first-party port code | 52 | MIT, subject to MGB64's notice and original-game exclusions |
-| GoldenPad project code | 19 | Project-authored; no outbound license is currently declared |
+| GoldenPad project code | 19 | Project-authored; GPL-3.0 (see `LICENSE`) |
 | n64-fast3d-engine | 1 | Custom BSD-style terms; binary redistribution only when asset-free |
 | n64-fast3d-engine + Perfect Dark | 1 | Custom asset-free-binary terms plus Perfect Dark MIT |
 | cgltf + embedded jsmn | 1 | MIT |
