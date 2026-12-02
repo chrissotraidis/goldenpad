@@ -202,6 +202,60 @@ Its filename says `foundation` because it does not contain the game core and is
 not the final deliverable. Use the game-bearing package gate below for current
 production validation.
 
+## Legacy fallback quick start
+
+> **Manual building is optional when using PadMint.** Primary RT64/AOT builds use pinned
+> public dependencies and private game-code inputs generated from your own
+> supported ROM. Follow the sections above and
+> [Source maintenance](SOURCE_MAINTENANCE.md) for that workflow. The commands
+> below build the older `GoldenPad Legacy` fallback. For installation, follow
+> [Get GoldenPad](../README.md#play-on-iphone-or-ipad).
+
+You need:
+
+- an Apple Silicon Mac with Xcode and its command-line tools;
+- [Homebrew](https://brew.sh), CMake 3.28 or newer, and Git;
+- an Apple development team for a signed physical-device build; and
+- your own legally acquired supported US retail GoldenEye 007 N64 dump.
+
+Install CMake, Ninja and SDL2 (the renderer's shader step looks for SDL2), then
+clone the repository:
+
+```sh
+brew install cmake ninja sdl2
+git clone https://github.com/chrissotraidis/goldenpad.git
+cd goldenpad
+```
+
+The public repository contains the Apple integration and maintained patch chain.
+The complete primary build additionally requires locally generated AOT inputs;
+those generated sources and retail-derived inputs are ignored. The deprecated
+legacy fallback remains reproducible from the public source tree:
+
+```sh
+./scripts/verify-mgb64-ios-renderer.sh
+```
+
+The verifier fetches the exact pinned MGB64 source, applies GoldenPad's narrow
+mobile patches temporarily, builds Release apps for Simulator and device, checks
+the linked game/Metal/audio symbols, rejects desktop renderer dependencies, and
+leaves the upstream checkout clean.
+
+The resulting apps are written to:
+
+```text
+build-mgb64-renderer-simulator/Release-iphonesimulator/GoldenPad.app
+build-mgb64-renderer-device/Release-iphoneos/GoldenPad.app
+```
+
+For a physical device, add your Apple ID under **Xcode → Settings → Accounts**,
+connect and trust the iPhone or iPad, then follow
+[Signed physical-device build](#signed-physical-device-build) with your
+10-character team ID and a bundle identifier owned by that team. The signed
+build stays separate from the reproducible unsigned app. If Xcode has not yet
+created an Apple Development certificate, use **Manage Certificates** in the
+Accounts panel first.
+
 ## MGB64 iOS game core
 
 Fetch the exact ignored upstream checkout, run its native SDK-surface guard, and
@@ -436,3 +490,17 @@ pinned commit and is intentionally not the documented baseline.
 
 Full gameplay and final unsigned-IPA instructions remain gated on clean mobile
 platform/renderer integration.
+
+## Public build inputs and package checks
+
+The primary integration, dependency pins and reversible patches are public.
+The generated-input pipeline is not yet independently reproducible from this
+repository. The package checks below verify specific exclusions; they do not
+establish an independently reproducible release.
+
+Retail data, converted ROM derivatives and generated AOT game sources remain
+private and ignored. `scripts/package-recomp-prototype-ipa.sh` strips the
+developer signature/provisioning profile, adds the applicable dependency
+licenses, and invokes `scripts/verify-recomp-prototype-ipa.sh`; that verifier
+rejects ROM/save/signing members, N64 ROM headers, private user paths and legacy
+MGB64 symbols. The older MGB64 IPA workflow remains a fallback only.

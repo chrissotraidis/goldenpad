@@ -248,3 +248,51 @@ Targeted MGB64 fixes may inform a primary-runtime patch only after the equivalen
 GoldenEye function and behavior are traced at the exact primary pin. Bulk
 merging MGB64, the completed decompilation, or a different renderer is outside
 the current repair strategy.
+
+## Project map
+
+For engineering work, read in this order: **Status → Technical Debt → Plan →
+Testing**. Architecture and the multiplayer roadmap provide subsystem-specific
+constraints. Historical handoffs and worklogs preserve evidence but do not
+override those current authority documents.
+
+| Path | Purpose |
+|---|---|
+| [`Sources/`](../Sources/) | Native SwiftUI, Metal host, input, audio/save services, and ROM validation |
+| [`Support/RecompPrototype/`](../Support/RecompPrototype/) | Primary AOT runtime, RT64, diagnostics and Apple bridges |
+| [`Support/MGB64/`](../Support/MGB64/) | Deprecated legacy fallback adapters |
+| [`patches/`](../patches/) | Maintained, reversible recomp, RT64 and legacy changes |
+| [`scripts/`](../scripts/) | Fetch, build, test, audit, and unsigned-IPA packaging gates |
+| [`PLAYER_GUIDE.md`](PLAYER_GUIDE.md) | Player setup, controls, settings and troubleshooting |
+| [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md) | Player-facing status, install options and current limitations |
+| [`PLAN.md`](PLAN.md) | Current repair order, parallel evidence lanes, stop rules, and historical milestones |
+| [`NEXT_STEPS.md`](NEXT_STEPS.md) | Short operational queue for the next implementation sessions |
+| [`STATUS.md`](STATUS.md) | Current product truth, evidence, and immediate gates |
+| [`TECH_DEBT.md`](TECH_DEBT.md) | Authoritative evidence-ranked defect, priority, repair, and upstream-watch ledger |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | This page: shipped AOT/RT64 architecture, ownership boundaries, and Legacy separation |
+| [`RESEARCH.md`](RESEARCH.md) | Pinned upstreams and production-core decision |
+| [`BUILDING.md`](BUILDING.md) | Full local build and signing workflow |
+| [`TESTING.md`](TESTING.md) | Reproducible verification procedures and hashes |
+| [`RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | Clean-checkout, package, signing, and publication gates |
+| [`RELEASE_NOTES_0.1.0-preview.3.md`](RELEASE_NOTES_0.1.0-preview.3.md) | Preview 3 downloads, checksums, controls update and disclosed limitations |
+| [`RELEASE_NOTES_0.1.0-preview.4.md`](RELEASE_NOTES_0.1.0-preview.4.md) | Preview 4 tank, Aim, shared control mapping, checksums, and acceptance boundary |
+| [`RELEASE_NOTES_0.1.0-preview.5.md`](RELEASE_NOTES_0.1.0-preview.5.md) | Preview 5 automatic-fire authenticity repair, checksums, physical evidence, and rollback boundary |
+| [`RELEASE_NOTES_0.1.0-preview.6.md`](RELEASE_NOTES_0.1.0-preview.6.md) | Preview 6 Mac menu/input repair, iPad utility-menu repair, checksums, and acceptance boundary |
+| [`RELEASE_NOTES_0.1.0-preview.7.md`](RELEASE_NOTES_0.1.0-preview.7.md) | Preview 7 Metal deployment-target compatibility correction, checksums, and acceptance boundary |
+| [`RELEASE_NOTES_0.1.0-preview.8.md`](RELEASE_NOTES_0.1.0-preview.8.md) | Preview 8 optional second touch Fire button, checksum, and physical acceptance boundary |
+| [Preview 9 release notes](RELEASE_NOTES_0.1.0-preview.9.md) | Apple import fix, maintained sources, checksums and validation boundaries |
+| [`PREVIEW_4_BASELINE.md`](PREVIEW_4_BASELINE.md) | Frozen Preview 4 source, artifact, accepted-behavior, diagnostic, and rollback identity |
+| [`TD01_FIRE_RATE_LOOP.md`](TD01_FIRE_RATE_LOOP.md) | Bounded fire-rate measurement sequence and mandatory gameplay stop gate |
+| [`MULTIPLAYER_ROADMAP.md`](MULTIPLAYER_ROADMAP.md) | Local ownership, determinism, LAN research, network feasibility, and go/no-go gates |
+| [`NETPLAY_PHYSICAL_CHECKPOINT_2026-08-28.md`](NETPLAY_PHYSICAL_CHECKPOINT_2026-08-28.md) | Authoritative physical LAN v3 result, frame-30 mismatch evidence, non-crash determination, and exact v4 restart point |
+| [`EXTERNAL_REVIEW_2026-08-22.md`](EXTERNAL_REVIEW_2026-08-22.md) | Preserved independent revision-2 review; supporting evidence reconciled by current authority documents |
+| [`EXTERNAL_TECHNICAL_REVIEW_HANDOFF.md`](EXTERNAL_TECHNICAL_REVIEW_HANDOFF.md) | Read-only expert-review prompt for confidence-ranked analysis of the hardest remaining defects |
+| [`MACOS_NATIVE_FEASIBILITY_2026-08-21.md`](MACOS_NATIVE_FEASIBILITY_2026-08-21.md) | Native Mac architecture, evidence and Alpha boundary |
+| [`LEGAL.md`](LEGAL.md) | ROM, source, licensing, and distribution boundary |
+| [`SOURCE_MAINTENANCE.md`](SOURCE_MAINTENANCE.md) | Primary build provenance, modernization plan and outstanding source-delivery gates |
+| [`SOURCE_LICENSES.md`](SOURCE_LICENSES.md) | Separate primary-runtime and MGB64 Legacy source/license boundaries |
+| [`ART.md`](ART.md) | Original app-icon provenance |
+| [`WORKLOG.md`](WORKLOG.md) | Chronological production log |
+
+Generated source trees, build directories, ROMs, saves, signing material, and
+release artifacts are ignored and must never be committed.
