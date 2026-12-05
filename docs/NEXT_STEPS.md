@@ -1,5 +1,10 @@
 # Next steps
 
+## To do: week of 7 December 2026
+
+1. **TV retest (Chris).** 0.3.3 (22) with [#63](https://github.com/chrissotraidis/goldenpad/pull/63) (right-stick speed setting) and the merged TV display change (#62) is on Chris's iPad.
+2. **Open bugs.** Some textures are wrong, and [#9](https://github.com/chrissotraidis/goldenpad/issues/9) (A12X iPads) has no device to test on.
+
 Updated: 2026-08-28
 
 This is the short operational queue after GoldenPad Preview 8. It does not
