@@ -95,6 +95,8 @@ uploaded. Builds pass on Windows 11 ARM64, but a Windows-built copy hasn't been
 played on a device yet. GitHub's Mac can't build GoldenPad, because that would
 mean uploading your game file. See the [Windows module](docs/WINDOWS_MODULE.md).
 
+**On Linux (experimental).** PadMint 0.5.34 or newer builds GoldenPad for iPhone or iPad on Linux (x64 or ARM64) the same way, from your own GoldenEye 007 (US) ROM. Install a C++ compiler first (`sudo apt install build-essential`, or `sudo dnf install gcc-c++`); PadMint checks for it, and for the libxml2 library its linker needs, before downloading anything. On 8 November PadMint 0.5.34 built it from the v0.3.0 release on Debian 12 ARM64 (24 s) and x86-64 (56 s, under Rosetta), in clean containers on a Mac; a Linux-built copy has not yet been played on a device. Installing the IPA still needs a Windows PC or Mac, because Sideloadly has no Linux version.
+
 **Mac app:** the native Apple Silicon `GoldenPad.app` is an alpha that reaches
 gameplay with keyboard and mouse. PadMint doesn't make it yet. It builds from
 source ([Mac alpha build](docs/BUILDING.md#native-apple-silicon-mac-alpha)).
