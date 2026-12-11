@@ -1,5 +1,15 @@
 # Next steps
 
+## Release hold: TV/HDMI retest
+
+TV and HDMI changes merged on `main` after `v0.3.2` are intentionally held from a public GitHub Release until verified by hand on a physical TV with a controller. TV display and audio behavior often needs iterative hardware fixes, so `v0.3.2` stays the latest public release until that check passes.
+
+Merged PRs on `main` waiting on the next release:
+
+- [#62](https://github.com/chrissotraidis/goldenpad/pull/62): Show GoldenPad correctly on an iPad TV (extended display).
+- [#63](https://github.com/chrissotraidis/goldenpad/pull/63): Add a Right-stick speed setting for controllers, GoldenPad 0.3.3 (22).
+- [#54](https://github.com/chrissotraidis/goldenpad/pull/54): Build the iPhone/iPad module on Linux too (experimental).
+
 ## To do: week of 7 December 2026
 
 1. **TV retest (Chris).** 0.3.3 (22) with [#63](https://github.com/chrissotraidis/goldenpad/pull/63) (right-stick speed setting) and the merged TV display change (#62) is on Chris's iPad.
